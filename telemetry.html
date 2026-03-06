@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — Телеметрия</title>
+  <link rel="stylesheet" href="telemetry.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="index.html">←</a>
+      <div>
+        <div class="h">Телеметрия</div>
+        <div class="sub">Скорость • Высота • Курс</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="map.html">Карта</a>
+      <a class="active" href="telemetry.html">Телеметрия</a>
+      <a href="training.html">MLP-обучение</a>
+      <a href="prediction.html">LSTM-прогноз</a>
+      <a href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Ключевые показатели</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Средняя высота</div><div class="v" id="kAlt">—</div></div>
+        <div class="kpi"><div class="k">Средняя скорость</div><div class="v" id="kSpd">—</div></div>
+        <div class="kpi"><div class="k">Средний курс</div><div class="v" id="kHdg">—</div></div>
+        <div class="kpi"><div class="k">Ветер</div><div class="v" id="kWind">—</div></div>
+      </div>
+      <p class="muted" id="hint">Если пусто — сгенерируй миссию на Главной.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Высота Z(t)</h3>
+        <canvas id="chAlt"></canvas>
+      </article>
+      <article class="card">
+        <h3>Скорость V(t)</h3>
+        <canvas id="chSpd"></canvas>
+      </article>
+      <article class="card wide">
+        <h3>Курс ψ(t)</h3>
+        <canvas id="chHdg"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="telemetry.js"></script>
+</body>
+</html>

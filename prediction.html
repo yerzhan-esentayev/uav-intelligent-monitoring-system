@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — LSTM прогноз</title>
+  <link rel="stylesheet" href="prediction.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="index.html">←</a>
+      <div>
+        <div class="h">LSTM-прогноз траектории</div>
+        <div class="sub">Прогноз следующей точки по последовательности</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="map.html">Карта</a>
+      <a href="telemetry.html">Телеметрия</a>
+      <a href="training.html">MLP-обучение</a>
+      <a class="active" href="prediction.html">LSTM-прогноз</a>
+      <a href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Идея</h2>
+      <p class="muted">
+        Берём окно из последних <b>k</b> точек (dx, dy) и учим LSTM предсказывать следующий (dx, dy).
+        Это упрощённая версия “прогноз следующей координаты” из задания.
+      </p>
+
+      <div class="controls">
+        <label>Окно k:
+          <input id="kWindow" type="number" min="5" max="30" value="12" />
+        </label>
+        <button id="btnTrain">Обучить на текущей миссии</button>
+        <div class="small">MAE (dx,dy): <span id="mae">—</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Сравнение: true vs pred (dx)</h3>
+        <canvas id="chDx"></canvas>
+      </article>
+      <article class="card">
+        <h3>Сравнение: true vs pred (dy)</h3>
+        <canvas id="chDy"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="prediction.js"></script>
+</body>
+</html>

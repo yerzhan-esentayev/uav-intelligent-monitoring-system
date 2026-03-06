@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — Карта</title>
+  <link rel="stylesheet" href="map.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="index.html">←</a>
+      <div>
+        <div class="h">Карта (спутник + траектория)</div>
+        <div class="sub">Leaflet + Esri World Imagery</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a class="active" href="map.html">Карта</a>
+      <a href="telemetry.html">Телеметрия</a>
+      <a href="training.html">MLP-обучение</a>
+      <a href="prediction.html">LSTM-прогноз</a>
+      <a href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel">
+      <h2>Управление</h2>
+      <button id="btnCenter">Центрировать</button>
+      <button class="ghost" id="btnToggle">Показать/скрыть точки</button>
+      <div class="info">
+        <div><span class="k">Миссия:</span> <span id="metaCreated">—</span></div>
+        <div><span class="k">Точек:</span> <span id="metaN">—</span></div>
+        <div><span class="k">Ветер:</span> <span id="metaWind">—</span></div>
+      </div>
+      <div class="note">
+        Если нет траектории — вернись на <b>Главную</b> и нажми “Сгенерировать миссию”.
+      </div>
+    </aside>
+
+    <section class="mapBox">
+      <div id="map"></div>
+      <div class="badge" id="badge">—</div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

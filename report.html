@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — Анализ</title>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="index.html">←</a>
+      <div>
+        <div class="h">Анализ эффективности ИСУ</div>
+        <div class="sub">Процент улучшения • стабильность • выводы</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="map.html">Карта</a>
+      <a href="telemetry.html">Телеметрия</a>
+      <a href="training.html">MLP-обучение</a>
+      <a href="prediction.html">LSTM-прогноз</a>
+      <a class="active" href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Итог по миссии</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Средняя ошибка (base)</div><div class="v" id="eBase">—</div></div>
+        <div class="kpi"><div class="k">Средняя ошибка (NN)</div><div class="v" id="eNN">—</div></div>
+        <div class="kpi"><div class="k">Улучшение точности</div><div class="v" id="impr">—</div></div>
+        <div class="kpi"><div class="k">Оценка стабильности</div><div class="v" id="stab">—</div></div>
+      </div>
+      <p class="muted" id="hint">Если миссия не создана — вернись на Главную.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Ошибка управления во времени</h3>
+        <canvas id="chErr"></canvas>
+      </article>
+
+      <article class="card">
+        <h3>Выводы</h3>
+        <ul class="list" id="conclusions"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

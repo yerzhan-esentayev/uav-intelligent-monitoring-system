@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — Главная</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">UAV</div>
+      <div>
+        <div class="title">Интеллектуальная система управления</div>
+        <div class="subtitle">БПЛА + ДЗ + Нейросети (TF.js)</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="active" href="index.html">Главная</a>
+      <a href="map.html">Карта</a>
+      <a href="telemetry.html">Телеметрия</a>
+      <a href="training.html">MLP-обучение</a>
+      <a href="prediction.html">LSTM-прогноз</a>
+      <a href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Система мониторинга и управления БПЛА</h1>
+      <p>
+        Генерируем миссию, строим траекторию, снимаем телеметрию и сравниваем управление:
+        базовое (PID-условно) vs нейросетевое.
+      </p>
+
+      <div class="actions">
+        <button id="btnGenerate">Сгенерировать миссию</button>
+        <button class="ghost" id="btnReset">Сброс</button>
+      </div>
+
+      <div class="hint">
+        После генерации переходи на страницы <b>Карта</b> и <b>Телеметрия</b>.
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Объект наблюдения</h3>
+        <p>Водоём рядом с Алматы (Сайран) — по умолчанию точка старта.</p>
+        <div class="pill">Leaflet + Esri Satellite</div>
+      </article>
+
+      <article class="card">
+        <h3>Динамика БПЛА</h3>
+        <p>Упрощённая модель движения: <code>x(t+1)=x(t)+v·cos(ψ)</code> и <code>y(t+1)=y(t)+v·sin(ψ)</code>.</p>
+        <div class="pill">Траектория + высота + скорость</div>
+      </article>
+
+      <article class="card">
+        <h3>Нейросети</h3>
+        <p>MLP (регрессия) и простая LSTM (временной ряд). Обучение в браузере через TF.js.</p>
+        <div class="pill">TensorFlow.js</div>
+      </article>
+
+      <article class="card">
+        <h3>Отчёт/анализ</h3>
+        <p>Процент улучшения точности управления, сравнение стабильности и выводы.</p>
+        <div class="pill">Метрики и проценты</div>
+      </article>
+    </section>
+
+    <section class="card wide">
+      <h2>Статус миссии</h2>
+      <div class="statusRow">
+        <div class="statusBox">
+          <div class="k">Точек траектории</div>
+          <div class="v" id="statN">—</div>
+        </div>
+        <div class="statusBox">
+          <div class="k">Длительность</div>
+          <div class="v" id="statT">—</div>
+        </div>
+        <div class="statusBox">
+          <div class="k">Средняя скорость</div>
+          <div class="v" id="statV">—</div>
+        </div>
+        <div class="statusBox">
+          <div class="k">Сценарий ветра</div>
+          <div class="v" id="statWind">—</div>
+        </div>
+      </div>
+      <p class="muted">
+        Данные сохраняются в <code>localStorage</code>, чтобы все страницы видели одну миссию.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>СРС-2: Нейронные сети в ИСУ — веб-реализация</span>
+    <span class="muted">v1.0</span>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

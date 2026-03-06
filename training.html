@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИСУ БПЛА — MLP обучение</title>
+  <link rel="stylesheet" href="training.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="index.html">←</a>
+      <div>
+        <div class="h">MLP (регрессия) — обучение</div>
+        <div class="sub">TF.js • График loss</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="map.html">Карта</a>
+      <a href="telemetry.html">Телеметрия</a>
+      <a class="active" href="training.html">MLP-обучение</a>
+      <a href="prediction.html">LSTM-прогноз</a>
+      <a href="report.html">Анализ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Задача</h2>
+      <p class="muted">
+        Учим MLP предсказывать “качество/ошибку управления” по входам: <b>скорость, курс, ветер</b>.
+        Данные синтетические (как допускается в задании).
+      </p>
+
+      <div class="controls">
+        <button id="btnTrain">Запустить обучение</button>
+        <button class="ghost" id="btnRegen">Пересоздать датасет</button>
+        <div class="small">Эпохи: <span id="epochs">—</span> • Последний loss: <span id="lastLoss">—</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Loss по эпохам</h3>
+        <canvas id="chLoss"></canvas>
+      </article>
+      <article class="card">
+        <h3>Пример предсказаний</h3>
+        <div class="tableWrap">
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th>#</th><th>v</th><th>ψ</th><th>w</th><th>y_true</th><th>y_pred</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="training.js"></script>
+</body>
+</html>
